@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>どてんこ オンライン</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#16313a;--felt2:#0f2229;--ivory:#f6f0e1;--ink:#222;--red:#b3261e;--gold:#e0b84c;--txt:#eef2ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--felt2);color:var(--txt);font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+body{background:radial-gradient(circle at 50% 40%,var(--felt),var(--felt2))}
+main{max-width:520px;margin:0 auto;padding:12px 12px 24px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+[hidden]{display:none!important}
+h1{font-family:"Shippori Mincho B1",serif;font-size:28px;margin:0;color:var(--gold);letter-spacing:.1em}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#241c05;font-weight:700}
+button:disabled{opacity:.35}button.sub{background:#2c4a55;color:var(--txt)}
+input{font:inherit;padding:10px;border-radius:10px;border:2px solid #35606e;background:#0f2229;color:var(--txt);width:100%}
+button:focus-visible,input:focus-visible,.c:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.box{background:#ffffff12;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cpus{display:flex;gap:8px}.cpu{flex:1;background:#ffffff12;border-radius:12px;padding:8px;text-align:center;font-size:13px;border:2px solid transparent;min-width:0;overflow-wrap:anywhere}
+.cpu.turn,.me.turn{border-color:var(--gold)}.cpu b{display:block;font-size:20px}
+.mid{display:flex;justify-content:center;align-items:center;gap:22px;padding:6px}
+.pile{text-align:center;font-size:12px;opacity:.85}
+.c{width:54px;height:78px;border-radius:7px;background:var(--ivory);color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;line-height:1.1;border:0;padding:0;box-shadow:0 2px 0 #0006;font-family:"Shippori Mincho B1",serif}
+.c.r{color:var(--red)}.c.big{width:78px;height:112px;font-size:30px}
+.c.back{background:repeating-linear-gradient(45deg,#2c4a55 0 6px,#35606e 6px 12px);box-shadow:0 2px 0 #0006,inset 0 0 0 4px var(--ivory)}
+.c.ok{transform:translateY(-8px);box-shadow:0 0 0 2px var(--gold),0 2px 0 #0006}
+.hand{display:flex;flex-wrap:wrap;gap:6px;min-height:90px}
+.msg{min-height:44px;text-align:center;font-size:15px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sum{font-size:13px;opacity:.85;text-align:center}
+.code{font-family:"Shippori Mincho B1",serif;font-size:40px;letter-spacing:.2em;text-align:center;color:var(--gold)}
+</style></head><body><main>
+<h1>どてんこ オンライン</h1>
+<div id="entry" class="box">
+<input id="name" placeholder="ニックネーム" maxlength="10" aria-label="ニックネーム">
+<button id="create">部屋をつくる</button>
+<input id="codein" placeholder="部屋コード(4文字)" maxlength="4" aria-label="部屋コード">
+<button class="sub" id="join">部屋に入る</button>
+<div class="sum" id="err"></div>
+</div>
+<div id="game" hidden><div id="app" style="display:flex;flex-direction:column;gap:14px"></div></div>
+<details style="font-size:13px;opacity:.85"><summary>ルール</summary><p>2〜4人で遊びます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」、その後は自分の番に「どてんこ!」を押せます。あがった人以外に同じ合計の手札を持つ人がいれば「返し」ができ、2人で山札から1枚ずつ引いて大きい方が勝ちです(ジョーカー最強)。返しの勝者は負けた相手から賭けの2倍、他の人から賭け分をもらいます。賭けポイントは「10pt×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。間違った札を出す、または間違って宣言するとちょんぼで、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref as dbRef, onValue, set, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCWg7t2-DKgG2jzf_N1-PseyQPxPunVGj8",
+  authDomain: "dotenko-online.firebaseapp.com",
+  databaseURL: "https://dotenko-online-default-rtdb.firebaseio.com",
+  projectId: "dotenko-online",
+  storageBucket: "dotenko-online.firebasestorage.app",
+  messagingSenderId: "729299522724",
+  appId: "1:729299522724:web:97bfe2e1d0fac7524b0231"
+};
+const S="♠♥♦♣",L=r=>r==0?"J":({1:"A",11:"J",12:"Q",13:"K"}[r]||r),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db,uid,G=null,me=-1,sel=[],ref=null,unsub=null,lastRev=-1;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fv=f=>f.r==0?[-1,0,1]:[f.r];
+const ok=(cs,f)=>{const j=cs.filter(c=>!c.r).length,s=cs.reduce((a,c)=>a+c.r,0);return fv(f).some(t=>Math.abs(t-s)<=j)};
+const valid=(cs,f)=>{if(!cs.length)return false;if(cs.length==1){const c=cs[0];if(f.r==0||(c.r&&(c.r==f.r||c.s==f.s)))return true}return ok(cs,f)};
+const canDot=(h,f)=>h.length>0&&ok(h,f),nm=(g,i)=>g.players[i].name,cp=()=>JSON.parse(JSON.stringify(G));
+const take=g=>{if(!g.deck.length)g.deck=shuffle(g.disc.splice(0,g.disc.length-1));return g.deck.shift()};
+const draw1=(g,p)=>{const c=take(g);if(c)g.hands[p].push(c)};
+function newRound(g){const n=g.players.length;let d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({r,s});d.push({r:0,s:4},{r:0,s:4});g.deck=shuffle(d);
+g.hands=g.players.map(()=>g.deck.splice(0,2).sort((a,b)=>a.r-b.r));g.field=g.deck.shift();g.disc=[g.field];
+let m=1,x=false;for(let i=g.deck.length-1;i>=0;i--){const c=g.deck[i];if(c.r<=2){x=true;continue}m=c.r;break}
+g.pot=10*m*(x?2:1);g.round=(g.round||0)+1;g.turn=(g.round-1)%n;g.drawn=false;g.shoten=true;g.phase="play";g.battle=null;
+g.msg="賭け"+g.pot+"pt(10×底札"+m+(x?"×2":"")+")。しょてんこなら今すぐ宣言!"}
+function win(g,p,label){const n=g.players.length,b=g.pot;g.phase="end";g.scores=g.scores.map((v,i)=>i==p?v+(n-1)*b:v-b);g.msg=nm(g,p)+"の"+label+" 勝ち! +"+(n-1)*b+"pt"}
+function chonbo(g,p,why){const n=g.players.length,b=g.pot;g.phase="end";g.scores=g.scores.map((v,i)=>i==p?v-(n-1)*b:v+b);g.msg="ちょんぼ!"+nm(g,p)+"は"+why+"。全員に"+b+"ptずつ支払い"}
+function declare(g,p,label){const n=g.players.length,el=[];for(let k=1;k<n;k++){const q=(p+k)%n;if(canDot(g.hands[q],g.field))el.push(q)}
+if(!el.length)return win(g,p,label);g.phase="battle";g.battle={decl:p,label,queue:el,qi:0,stage:"ask",ret:-1,cards:null};g.msg=nm(g,p)+"が"+label+" 返せる人がいます"}
+function duel(g){const b=g.battle,n=g.players.length,v=c=>c.r==0?14:c.r;let a,c,t=0;do{a=take(g);c=take(g);g.disc.push(a,c);t++}while(v(a)==v(c)&&t<5);
+const w=v(a)>=v(c)?b.decl:b.ret,l=w==b.decl?b.ret:b.decl,p=g.pot;b.cards=[a,c];g.phase="end";
+g.scores=g.scores.map((s,i)=>i==w?s+n*p:i==l?s-2*p:s-p);g.msg="一騎打ち!"+nm(g,b.decl)+" "+cs(a)+" vs "+nm(g,b.ret)+" "+cs(c)+" → "+nm(g,w)+"の勝ち!"}
+const cs=c=>c.r?S[c.s]+L(c.r):"JOKER",adv=g=>{g.turn=(g.turn+1)%g.players.length;g.drawn=false};
+async function save(g){g.rev=(g.rev||0)+1;G=g;render();try{await set(ref,{s:JSON.stringify(g)})}catch(e){$("err").textContent="保存に失敗しました"}}
+function act(a,i){if(me<0||!G)return;if(a=="sel"){sel=sel.includes(i)?sel.filter(x=>x!=i):[...sel,i];return render()}
+const g=cp(),my=g.turn==me;
+if(a=="start"){if(g.host!=uid||(g.phase!="lobby"&&g.phase!="end")||g.players.length<2)return;newRound(g)}
+else if(g.phase=="play"){
+if(a=="dot"){if(!g.shoten&&!my)return;const lb=g.shoten?"しょてんこ!":"どてんこ!";canDot(g.hands[me],g.field)?declare(g,me,lb):chonbo(g,me,"合計が合わないのに宣言した")}
+else if(!my)return;
+else if(a=="play"){const c=sel.map(k=>g.hands[me][k]).filter(Boolean);if(!c.length)return;
+if(!valid(c,g.field))chonbo(g,me,"出せない札を出した");
+else{g.hands[me]=g.hands[me].filter((_,k)=>!sel.includes(k));g.disc.push(...c);g.field=c[c.length-1];if(!g.hands[me].length)draw1(g,me);g.shoten=false;g.msg=nm(g,me)+"が"+c.length+"枚出した";adv(g)}}
+else if(a=="draw"){if(g.drawn)return;draw1(g,me);g.drawn=true;g.shoten=false;g.msg=nm(g,me)+"が1枚引いた(出すかパス)"}
+else if(a=="pass"){if(!g.drawn)return;g.msg=nm(g,me)+"はパス";adv(g)}
+else return}
+else if(g.phase=="battle"){const b=g.battle;
+if(b.stage=="ask"&&b.queue[b.qi]==me){if(a=="ret"){b.stage="duel";b.ret=me;g.msg=nm(g,me)+"が返し!一騎打ち"}else if(a=="skip"){b.qi++;if(b.qi>=b.queue.length)win(g,b.decl,b.label);else g.msg=nm(g,me)+"は見送り"}else return}
+else if(b.stage=="duel"&&a=="duel"&&(me==b.decl||me==b.ret))duel(g);else return}
+else return;
+sel=[];save(g)}
+function card(c,cls,i){const red=c.s==1||c.s==2;return `<button class="c ${red?"r":""} ${cls}" ${i!=null?`data-a="sel" data-i="${i}"`:""} aria-label="${cs(c)}">${c.r?`${L(c.r)}<span>${S[c.s]}</span>`:"JOKER"}</button>`}
+function render(){$("entry").hidden=!!G;$("game").hidden=!G;if(!G)return;
+if(G.rev!=lastRev){lastRev=G.rev;if(G.phase!="play")sel=[]}
+sel=sel.filter(i=>G.hands&&G.hands[me]&&i<G.hands[me].length);
+const lobby=G.phase=="lobby",pl=G.phase=="play",bt=G.phase=="battle",my=G.turn==me,b=G.battle;
+let h=`<div class="cpus">`+G.players.map((p,i)=>`<div class="cpu ${(pl&&G.turn==i)?"turn":""}">${esc(p.name)}${i==me?"(自分)":""}<b>${lobby?"-":G.hands[i].length+"枚"}</b>${G.scores[i]}pt</div>`).join("")+`</div>`;
+if(lobby){h+=`<div class="box"><div class="sum">部屋コード(友だちに伝えてください)</div><div class="code">${esc(G.code)}</div><div class="msg">${G.players.length}人が参加中(2〜4人)</div>`+(G.host==uid?`<button data-a="start" ${G.players.length<2?"disabled":""}>ゲーム開始</button>`:`<div class="sum">ホストの開始を待っています</div>`)+`</div>`}
+else{h+=`<div class="mid"><div class="pile"><div class="c back"></div>山札 ${G.deck.length}<br>賭け ${G.pot}pt</div><div class="pile">${card(G.field,"big")}場</div></div><div class="msg" aria-live="polite">${esc(G.msg||"")}</div>`;
+if(bt){let t="",btn="";if(b.stage=="ask"){const q=b.queue[b.qi];t=esc(nm(G,q))+"さん、返しますか?(場の数字と同じ合計の手札があります)";if(q==me)btn=`<button data-a="ret">返す!</button><button class="sub" data-a="skip">見送る</button>`}
+else{t=esc(nm(G,b.decl))+" vs "+esc(nm(G,b.ret))+":山札から1枚ずつ引いて大きい方の勝ち";if(me==b.decl||me==b.ret)btn=`<button data-a="duel">勝負!</button>`}
+h+=`<div class="box"><div class="msg">${t}</div><div class="row">${btn}</div></div>`}
+if(G.phase=="end"){h+=`<div class="box"><div class="sum">${G.hands.map((x,i)=>esc(nm(G,i))+": "+x.map(cs).join(" ")).join("<br>")}</div>`+(G.host==uid?`<button data-a="start">次のゲーム</button>`:`<div class="sum">ホストが次のゲームを始めます</div>`)+`</div>`}
+if(me>=0){const sc=sel.map(i=>G.hands[me][i]);
+h+=`<div class="box ${pl&&my?"me turn":"me"}" style="border:2px solid ${pl&&my?"var(--gold)":"transparent"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}</div><div class="hand">${G.hands[me].map((c,i)=>card(c,sel.includes(i)?"ok":"",i)).join("")}</div>
+<div class="row"><button data-a="play" ${pl&&my&&sel.length?"":"disabled"}>出す</button><button class="sub" data-a="draw" ${pl&&my&&!G.drawn?"":"disabled"}>引く</button><button class="sub" data-a="pass" ${pl&&my&&G.drawn?"":"disabled"}>パス</button><button data-a="dot" ${pl&&(G.shoten||my)?"":"disabled"}>${G.shoten?"しょてんこ!":"どてんこ!"}</button></div></div>`}}
+$("app").innerHTML=h}
+$("app").onclick=e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)act(b.dataset.a,+b.dataset.i)};
+function watch(code){if(unsub)unsub();ref=dbRef(db,"games/"+code);unsub=onValue(ref,s=>{const v=s.val();G=v?JSON.parse(v.s):null;me=G?G.players.findIndex(p=>p.id==uid):-1;render()},e=>{$("err").textContent="接続エラー"})}
+const nameVal=()=>{const v=$("name").value.trim().slice(0,10);if(!v){$("err").textContent="ニックネームを入れてください";return null}try{localStorage.setItem("dn",v)}catch(e){}return v};
+$("create").onclick=async()=>{const n=nameVal();if(!n)return;const A="ABCDEFGHJKLMNPQRSTUVWXYZ";let code="";for(let i=0;i<4;i++)code+=A[Math.random()*A.length|0];
+const g={code,host:uid,phase:"lobby",players:[{id:uid,name:n}],scores:[0],msg:"",rev:0};
+try{await set(dbRef(db,"games/"+code),{s:JSON.stringify(g)});watch(code)}catch(e){$("err").textContent="部屋を作れませんでした"}};
+$("join").onclick=async()=>{const n=nameVal();if(!n)return;const code=$("codein").value.trim().toUpperCase();if(code.length!=4){$("err").textContent="4文字のコードを入れてください";return}
+try{const s=await get(dbRef(db,"games/"+code));if(!s.exists()){$("err").textContent="その部屋はありません";return}
+const g=JSON.parse(s.val().s);if(!g.players.some(p=>p.id==uid)){if(g.phase!="lobby"||g.players.length>=4){$("err").textContent="入れません(開始済みか満員)";return}
+g.players.push({id:uid,name:n});g.scores.push(0);g.rev++;await set(dbRef(db,"games/"+code),{s:JSON.stringify(g)})}
+watch(code)}catch(e){$("err").textContent="入れませんでした"}};
+(async()=>{try{$("name").value=localStorage.getItem("dn")||""}catch(e){}
+try{db=getDatabase(initializeApp(firebaseConfig));uid=localStorage.getItem("duid");if(!uid){uid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("duid",uid)}}catch(e){uid=uid||Math.random().toString(36).slice(2)}
+if(!db){$("err").textContent="接続できませんでした";$("create").disabled=$("join").disabled=true}
+})();
+</script></body></html>
