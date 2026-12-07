@@ -12,7 +12,6 @@ body{background:radial-gradient(circle at 88% 6%,transparent 0 110px,#ffffff18 1
 main{max-width:520px;margin:0 auto;padding:14px 12px 28px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
 [hidden]{display:none!important}
 h1{display:flex;align-items:center;gap:10px;font-weight:900;font-size:38px;margin:2px 0 0;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:skewX(-8deg);letter-spacing:.03em}
-h1::before{content:"";width:.8em;height:.8em;border-radius:50%;border:4px solid #000;background:radial-gradient(circle,var(--red) 0 26%,#fff 27%)}
 .box{background:linear-gradient(135deg,#3a0a10,#220508);color:#fff;border:3px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
 .box.turn{border-color:var(--yellow);background:linear-gradient(135deg,#5e121a,#2f070c)}
 button{font-family:var(--ff);font-weight:900;font-size:16px;border:0;padding:12px 22px;background:#111;color:#fff;box-shadow:inset 0 0 0 3px var(--yellow);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);cursor:pointer}
@@ -28,7 +27,7 @@ button:focus-visible,.c:focus-visible{outline:3px solid var(--yellow);outline-of
 .cpu.turn{border-color:var(--yellow);background:#5e121a}
 .mid{display:flex;justify-content:center;align-items:center;gap:26px;padding:8px}
 .pile{text-align:center;font-size:13px;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill}
-.c{width:56px;height:80px;background:#fff;color:#111;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--ff);font-weight:900;font-size:21px;line-height:1.1;border:3px solid #000;border-radius:8px;padding:0;box-shadow:0 4px 0 #000;clip-path:none;cursor:pointer}
+.c{position:relative;width:56px;height:80px;background:#fff;color:#111;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--ff);font-weight:900;font-size:21px;line-height:1.1;border:3px solid #000;border-radius:8px;padding:0;box-shadow:0 4px 0 #000;clip-path:none;cursor:pointer}
 .c.r{color:var(--red)}
 .c.big{width:84px;height:120px;font-size:32px;box-shadow:0 0 0 4px var(--yellow),0 6px 0 4px #000;transform:rotate(-4deg)}
 .c.back{background:repeating-linear-gradient(135deg,#8e0b12 0 8px,#2a070b 8px 16px);box-shadow:inset 0 0 0 4px #fff,0 4px 0 #000}
@@ -46,6 +45,7 @@ summary{font-weight:900}
 #fxt{position:relative;font-weight:900;font-size:clamp(44px,17vw,88px);line-height:1.1;text-align:center;max-width:96vw;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;transform:skewX(-8deg) rotate(-4deg);animation:zoom .45s cubic-bezier(.2,1.5,.4,1) both}
 .fx.win #fxt,.fx.start #fxt{color:var(--yellow)}.fx.lose #fxt{color:#9cf}.fx.ret #fxt{color:#ff6b6b}
 .fx.turn #fxt{font-size:clamp(34px,12vw,60px);-webkit-text-stroke:9px #000}
+.ord{position:absolute;top:-12px;left:-9px;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#000;font-style:normal;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #000;-webkit-text-stroke:0}
 .cd{font-weight:900;font-size:96px;text-align:center;line-height:1;color:var(--yellow);-webkit-text-stroke:12px #000;paint-order:stroke fill}
 .fx.turn{inset:auto 0 auto 0;top:70px;height:auto;background:none;overflow:visible}.fx.turn::before{display:none}
 @keyframes zoom{from{transform:scale(3.2) skewX(-8deg) rotate(-14deg);opacity:0}to{transform:scale(1) skewX(-8deg) rotate(-4deg);opacity:1}}
@@ -65,7 +65,7 @@ summary{font-weight:900}
 <div class="sum" id="err"></div>
 </div>
 <div id="game" hidden><div id="app" style="display:flex;flex-direction:column;gap:14px"></div></div>
-<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になり(計算式の表示は、次に別のカードが出たときに更新されます)、3・2・1のあと次のカードが出ます。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」、その後は自分の番に「どてんこ!」を押せます。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。勝った人は負けた相手から賭けの2倍、他の人から賭け分をもらいます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
+<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になります(計算式の表示は、次に別のカードが出たときに更新されます)。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。自分が出した札が場の一番上にあるときにあがるとちょんぼです。1回が終わったら、負けた人が次のホストになります。札は選んだ順に番号が付き、最後に選んだ札が場の一番上に出ます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」、その後は自分の番に「どてんこ!」を押せます。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。勝った人は負けた相手から賭けの2倍、他の人から賭け分をもらいます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
 </main>
 <div id="fx" class="fx" hidden><div id="fxt"></div></div>
 <script type="module">
@@ -97,11 +97,12 @@ const draw1=(g,p)=>{const c=take(g);if(c)g.hands[p].push(c)};
 function newRound(g){const n=g.players.length;let d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({r,s});d.push({r:0,s:4},{r:0,s:4});g.deck=shuffle(d);
 g.hands=g.players.map(()=>g.deck.splice(0,2).sort((a,b)=>a.r-b.r));g.field=null;g.disc=[];
 let m=1,x=false,bot=[];for(let i=g.deck.length-1;i>=0;i--){const c=g.deck[i];bot.push(c);if(c.r<=2){x=true;continue}m=c.r;break}
-g.rate=g.rate||10;g.mult=1;g.dbl=0;g.dblShown=0;g.notice="";g.m=m;g.x=x;g.bot=bot;g.res=null;g.revealed=false;g.round=(g.round||0)+1;g.turn=0;g.drawn=false;g.shoten=true;g.open=false;g.passes=g.players.map(()=>false);g.phase="ready";g.battle=null;g.cd=null;g.mc=0;
+g.rate=g.rate||10;g.mult=1;g.dbl=0;g.dblShown=0;g.notice="";g.m=m;g.x=x;g.bot=bot;g.res=null;g.revealed=false;g.round=(g.round||0)+1;g.turn=0;g.drawn=false;g.shoten=true;g.open=false;g.passes=g.players.map(()=>false);g.fown=-1;g.pen=false;g.phase="ready";g.battle=null;g.cd=null;g.mc=0;
 g.msg="手札を確認して、ホストがスタートを押すと3・2・1のあと場にカードが出ます"}
+const setHost=(g,i)=>{if(i>=0&&g.players[i])g.host=g.players[i].id};
 const pot=g=>g.rate*g.m*(g.x?2:1)*(g.mult||1)*Math.pow(2,g.dbl||0);
-function win(g,p,label){g.ev=ev("win",label+"!");g.phase="end";g.res={k:"win",p};g.msg=nm(g,p)+"の"+label+" 勝ち!底札を見てポイントを決めましょう"}
-function chonbo(g,p,why,lb="ちょんぼ"){g.ev=ev("lose",lb+"…");g.phase="end";g.res={k:"lose",p};g.msg=lb+"!"+nm(g,p)+"は"+why+"。底札を見てポイントを決めましょう"}
+function win(g,p,label){g.ev=ev("win",label+"!");g.phase="end";g.res={k:"win",p};setHost(g,g.fown>=0&&g.fown!=p?g.fown:-1);g.msg=nm(g,p)+"の"+label+" 勝ち!底札を見てポイントを決めましょう"}
+function chonbo(g,p,why,lb="ちょんぼ"){g.ev=ev("lose",lb+"…");g.phase="end";g.res={k:"lose",p};setHost(g,p);g.msg=lb+"!"+nm(g,p)+"は"+why+"。底札を見てポイントを決めましょう"}
 function settle(g){const n=g.players.length,b=pot(g),r=g.res;let t;g.revealed=true;g.ev=ev("open","底札オープン!");
 if(r.k=="win"){g.scores=g.scores.map((v,i)=>i==r.p?v+(n-1)*b:v-b);t=nm(g,r.p)+" +"+(n-1)*b+"pt"}
 else if(r.k=="lose"){g.scores=g.scores.map((v,i)=>i==r.p?v-(n-1)*b:v+b);t=nm(g,r.p)+" -"+(n-1)*b+"pt"}
@@ -119,15 +120,14 @@ if(b.stage=="chal"){b.ret=q;b.stage="duel";const m="返し!"+nm(g,q)+"が"+tgt(g
 else{const o=q==b.decl?b.ret:b.decl,m=nm(g,q)+"が返し返し!相場×2。";startAttempt(g,o,"fresh");g.msg=m+g.msg}}
 function fail(g){const b=g.battle,q=b.cur.q;
 if(b.stage=="chal"){const pre=nm(g,q)+"は返せず。";nextChal(g);g.msg=pre+g.msg}
-else{const w=q==b.decl?b.ret:b.decl;g.phase="end";g.ev=ev("win","決着!");g.res={k:"duel",w,l:q};g.msg="一騎打ち決着!"+nm(g,q)+"は"+tgt(g)+"を出せず負け。"+nm(g,w)+"の勝ち!底札を見てポイントを決めましょう"}}
+else{const w=q==b.decl?b.ret:b.decl;g.phase="end";g.ev=ev("win","決着!");g.res={k:"duel",w,l:q};setHost(g,q);g.msg="一騎打ち決着!"+nm(g,q)+"は"+tgt(g)+"を出せず負け。"+nm(g,w)+"の勝ち!底札を見てポイントを決めましょう"}}
 const cs=c=>c.r?S[c.s]+L(c.r):"JOKER",adv=g=>{g.turn=(g.turn+1)%g.players.length;g.drawn=false;g.mc=(g.mc||0)+1};
 async function save(g){const base=g.rev||0;g.rev=base+1;G=g;render();
 try{await runTransaction(ref,cur=>{if(cur&&cur.s){const c=JSON.parse(cur.s);if((c.rev||0)!==base)return}return{s:JSON.stringify(g)}})}catch(e){$("err").textContent="保存に失敗しました"}}
 function startCount(g,pen,msg){g.phase="count";g.cd={id:Date.now()+"-"+Math.random(),pen:!!pen};g.msg=msg}
 function flipCard(g){const c=take(g);if(!c){g.phase="play";g.open=true;g.msg="山札がありません";return}
-g.field=c;g.disc.push(c);g.passes=g.players.map(()=>false);g.open=true;
-if(c.r<=2){g.dbl=(g.dbl||0)+1;startCount(g,true,(c.r?S[c.s]+L(c.r):"ジョーカー")+"が出た!賭け2倍。今は札を出したらちょんぼ!")}
-else{g.dblShown=g.dbl||0;g.phase="play";g.msg="場にカードが出た!出せる人は誰でも出せます"}}
+g.field=c;g.disc.push(c);g.passes=g.players.map(()=>false);g.open=true;g.fown=-1;g.phase="play";g.msg="場にカードが出た!出せる人は誰でも出せます";
+if(c.r<=2){g.dbl=(g.dbl||0)+1;g.pen=true}else{g.pen=false;g.dblShown=g.dbl||0}}
 function cdWatch(){if(!G||G.phase!="count"||!G.cd){clearInterval(cdTick);cdTick=null;cdId=null;return}
 if(G.cd.id===cdId)return;cdId=G.cd.id;const id=cdId,t0=Date.now();clearInterval(cdTick);
 cdTick=setInterval(()=>{const e=document.getElementById("cdnum");if(e)e.textContent=Math.max(1,3-Math.floor((Date.now()-t0)/1000))},100);
@@ -140,12 +140,13 @@ if(a=="start"){if(g.host!=uid||(g.phase!="lobby"&&!(g.phase=="end"&&g.revealed))
 else if(a=="go"){if(g.host!=uid||g.phase!="ready")return;startCount(g,false,"3・2・1…")}
 else if(a=="reveal"){if(g.phase!="end"||g.revealed)return;settle(g)}
 else if(g.phase=="play"||g.phase=="count"){const ct=g.phase=="count";
-if(a=="dot"){if(!g.field||!(g.shoten||(!ct&&(g.open||my))))return;const lb=g.shoten?"しょてんこ!":"どてんこ!";canDot(g.hands[me],g.field)?declare(g,me,lb):chonbo(g,me,"合計が合わないのに宣言した")}
+if(a=="dot"){if(!g.field||!(g.shoten||(!ct&&(g.open||my))))return;const lb=g.shoten?"しょてんこ!":"どてんこ!";g.fown===me?chonbo(g,me,"自分の出した札に対してあがった"):canDot(g.hands[me],g.field)?declare(g,me,lb):chonbo(g,me,"合計が合わないのに宣言した")}
 else if(a=="play"){const c=sel.map(k=>g.hands[me][k]).filter(Boolean);if(!c.length||!g.field)return;
-if(ct){if(g.cd&&g.cd.pen)chonbo(g,me,"ジョーカー・1・2が出ている間に札を出した");else return}
+if(ct)return;
 else if(!g.open&&!my)return;
+else if(g.pen)chonbo(g,me,"ジョーカー・1・2が出ている間に札を出した");
 else if(!valid(c,g.field))chonbo(g,me,"出せない札を出した");
-else{g.hands[me]=g.hands[me].filter((_,k)=>!sel.includes(k));g.disc.push(...c);g.field=c[c.length-1];if(!g.hands[me].length)draw1(g,me);g.shoten=false;g.msg=nm(g,me)+"が"+c.length+"枚出した";g.passes=g.players.map(()=>false);g.open=false;g.drawn=false;g.turn=(me+1)%n;g.mc=(g.mc||0)+1}}
+else{g.hands[me]=g.hands[me].filter((_,k)=>!sel.includes(k));g.disc.push(...c);g.field=c[c.length-1];if(!g.hands[me].length)draw1(g,me);g.shoten=false;g.msg=nm(g,me)+"が"+c.length+"枚出した";g.passes=g.players.map(()=>false);g.open=false;g.pen=false;g.fown=me;g.drawn=false;g.turn=(me+1)%n;g.mc=(g.mc||0)+1}}
 else if(ct)return;
 else if(a=="draw"){if(g.open||!my||g.drawn)return;draw1(g,me);g.drawn=true;g.shoten=false;g.msg=nm(g,me)+"が1枚引いた"+(g.hands[me].length>7?"(8枚!出せなければバースト)":"(出すかパス)")}
 else if(a=="pass"){const ps=g.passes||(g.passes=g.players.map(()=>false));
@@ -158,7 +159,7 @@ if(!c)fail(g);else{g.hands[me].push(c);const h=g.hands[me];g.msg=nm(g,me)+"が"+
 if(ok(h,g.field)){g.msg+="→"+tgt(g)+"に!";success(g)}else if(hopeless(g,h)){g.msg+="→もう届かない";fail(g)}}}
 else return;
 sel=[];save(g)}
-function card(c,cls,i){const red=c.s==1||c.s==2;return `<button class="c ${red?"r":""} ${cls}" ${i!=null?`data-a="sel" data-i="${i}"`:""} aria-label="${cs(c)}">${c.r?`${L(c.r)}<span>${S[c.s]}</span>`:"JOKER"}</button>`}
+function card(c,cls,i,o){const red=c.s==1||c.s==2;return `<button class="c ${red?"r":""} ${cls}" ${i!=null?`data-a="sel" data-i="${i}"`:""} aria-label="${cs(c)}">${c.r?`${L(c.r)}<span>${S[c.s]}</span>`:"JOKER"}${o?`<em class="ord">${o}</em>`:""}</button>`}
 function render(){const MH=(G&&G.hands&&G.hands[me])||[];let fired=false;
 if(G){if(lastEv===undefined)lastEv=G.ev?G.ev.id:0;else if(G.ev&&G.ev.id!==lastEv){lastEv=G.ev.id;fx(G.ev);fired=true}
 const tk=G.round+":"+(G.mc||0)+":"+G.turn;if(G.phase=="play"&&!G.open&&me>=0&&G.turn==me&&tk!==lastTurnKey){lastTurnKey=tk;if(!fired)fx({k:"turn",t:"あなたの番!"},900)}}$("entry").hidden=!!G;$("game").hidden=!G;if(!G)return;
@@ -171,12 +172,12 @@ else{h+=`<div class="mid"><div class="pile"><div class="c back"></div>山札 ${G
 if(rd)h+=`<div class="box"><div class="sum">準備ができたらスタート。3・2・1のあと山札から場にカードが出ます</div>`+(G.host==uid?`<button data-a="go">スタート</button>`:`<div class="sum">ホストがスタートを押すのを待っています</div>`)+`</div>`;
 if(bt){const q=b.cur.q,hh=G.hands[q]||[];const t=b.stage=="chal"?esc(nm(G,q))+"さんが返しに挑戦中(手札の合計を"+tgt(G)+"に)":esc(nm(G,b.decl))+" vs "+esc(nm(G,b.ret))+":"+esc(nm(G,q))+"さんの番(引いた札だけの合計を"+tgt(G)+"に)";
 h+=`<div class="box"><div class="msg">${t}</div><div class="row">${hh.map(c=>card(c,"")).join("")}</div>${q==me?`<div class="row"><button data-a="bdraw">山札を引く</button></div>`:""}</div>`}
-if(G.phase=="end"){const hs=`<div class="sum">${G.hands.map((x,i)=>esc(nm(G,i))+": "+x.map(cs).join(" ")).join("<br>")}</div>`;
+if(G.phase=="end"){const hs=`<div class="sum">${G.hands.map((x,i)=>esc(nm(G,i))+": "+x.map(cs).join(" ")).join("<br>")}</div>`+(G.revealed?`<div class="sum">次のゲームのホスト: ${esc((G.players.find(p=>p.id==G.host)||{}).name||"")}</div>`:"");
 if(!G.revealed)h+=`<div class="box">${hs}<button data-a="reveal">底札を見る</button></div>`;
 else h+=`<div class="box"><div class="sum">底札(下から順)</div><div class="row">${G.bot.map(c=>card(c,"flip")).join("")}</div>${hs}`+(G.host==uid?rb+`<button data-a="start">次のゲーム</button>`:`<div class="sum">ホストが次のゲームを始めます</div>`)+`</div>`}
 if(me>=0){const sc=sel.map(i=>MH[i]);
-h+=`<div class="box ${pl&&!G.open&&my?"me turn":"me"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}</div><div class="hand">${MH.map((c,i)=>card(c,sel.includes(i)?"ok":"",i)).join("")}</div>
-<div class="row"><button data-a="play" ${sel.length&&((pl&&(G.open||my))||(ct&&G.cd&&G.cd.pen))?"":"disabled"}>出す</button><button class="sub" data-a="draw" ${pl&&!G.open&&my&&!G.drawn?"":"disabled"}>引く</button><button class="sub" data-a="pass" ${pl&&((G.open&&!ps[me])||(!G.open&&my&&G.drawn))?"":"disabled"}>パス</button><button data-a="dot" ${(pl||ct)&&G.field&&(G.shoten||(pl&&(G.open||my)))?"":"disabled"}>${G.shoten?(armed?"もう一度タップ!!":"しょてんこ!"):"どてんこ!"}</button></div></div>`}}
+h+=`<div class="box ${pl&&!G.open&&my?"me turn":"me"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}${sel.length>1?" / 最後に選んだ札が場の一番上":""}</div><div class="hand">${MH.map((c,i)=>card(c,sel.includes(i)?"ok":"",i,sel.indexOf(i)+1)).join("")}</div>
+<div class="row"><button data-a="play" ${sel.length&&pl&&(G.open||my)?"":"disabled"}>出す</button><button class="sub" data-a="draw" ${pl&&!G.open&&my&&!G.drawn?"":"disabled"}>引く</button><button class="sub" data-a="pass" ${pl&&((G.open&&!ps[me])||(!G.open&&my&&G.drawn))?"":"disabled"}>パス</button><button data-a="dot" ${(pl||ct)&&G.field&&(G.shoten||(pl&&(G.open||my)))?"":"disabled"}>${G.shoten?(armed?"もう一度タップ!!":"しょてんこ!"):"どてんこ!"}</button></div></div>`}}
 $("app").innerHTML=h;cdWatch()}
 $("app").onchange=e=>{const t=e.target;if(t.dataset&&t.dataset.rate)act("rate",t.value)};
 $("app").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
