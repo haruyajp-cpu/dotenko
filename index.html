@@ -62,15 +62,14 @@ summary{font-weight:900}
 <button id="create">部屋をつくる</button>
 <input id="codein" placeholder="部屋コード(4文字)" maxlength="4" aria-label="部屋コード">
 <button class="sub" id="join">部屋に入る</button>
+<button class="sub" id="cpu">CPUと遊ぶ(ひとり用)</button>
 <div class="sum" id="err"></div>
 </div>
 <div id="game" hidden><div id="app" style="display:flex;flex-direction:column;gap:14px"></div></div>
-<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になります(計算式の表示は、次に別のカードが出たときに更新されます)。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。自分が出した札が場の一番上にあるときにあがるとちょんぼです。1回が終わったら、負けた人が次のホストになります。札は選んだ順に番号が付き、最後に選んだ札が場の一番上に出ます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」、その後は自分の番に「どてんこ!」を押せます。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。勝った人は負けた相手から賭けの2倍、他の人から賭け分をもらいます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
+<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になります(計算式の表示は、次に別のカードが出たときに更新されます)。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。最初のカードに誰かが出してゲームが始まったあとは、全員がパスしても新しいカードは出ず、誰かが出せるまで山札から引き続けます。ジョーカー・1・2に札を出すとちょんぼになるのは、山札から場に出た直後だけです。「CPUと遊ぶ」は、ネットにつなげなくても遊べる1人用です。自分が出した札が場の一番上にあるときにあがるとちょんぼです。1回が終わったら、負けた人が次のホストになります。札は選んだ順に番号が付き、最後に選んだ札が場の一番上に出ます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」、その後は自分の番に「どてんこ!」を押せます。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。勝った人は負けた相手から賭けの2倍、他の人から賭け分をもらいます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
 </main>
 <div id="fx" class="fx" hidden><div id="fxt"></div></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref as dbRef, onValue, set, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCWg7t2-DKgG2jzf_N1-PseyQPxPunVGj8",
   authDomain: "dotenko-online.firebaseapp.com",
@@ -80,6 +79,10 @@ const firebaseConfig = {
   messagingSenderId: "729299522724",
   appId: "1:729299522724:web:97bfe2e1d0fac7524b0231"
 };
+let initializeApp,getDatabase,dbRef,onValue,set,get,runTransaction,LOCAL=false,acting=false,cpuT={};
+async function loadFb(){const A=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"),D=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js");
+({initializeApp}=A);({getDatabase,ref:dbRef,onValue,set,get,runTransaction}=D);db=getDatabase(initializeApp(firebaseConfig))}
+const isH=g=>LOCAL||g.host==uid;
 const S="♠♥♦♣",L=r=>r==0?"J":({1:"A",11:"J",12:"Q",13:"K"}[r]||r),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let db,uid,G=null,me=-1,sel=[],ref=null,unsub=null,lastRev=-1,armed=false,armT,cdId=null,cdTimer,cdTick,lastEv,lastTurnKey="",lastField="",fxTimer;
@@ -122,7 +125,8 @@ function fail(g){const b=g.battle,q=b.cur.q;
 if(b.stage=="chal"){const pre=nm(g,q)+"は返せず。";nextChal(g);g.msg=pre+g.msg}
 else{const w=q==b.decl?b.ret:b.decl;g.phase="end";g.ev=ev("win","決着!");g.res={k:"duel",w,l:q};setHost(g,q);g.msg="一騎打ち決着!"+nm(g,q)+"は"+tgt(g)+"を出せず負け。"+nm(g,w)+"の勝ち!底札を見てポイントを決めましょう"}}
 const cs=c=>c.r?S[c.s]+L(c.r):"JOKER",adv=g=>{g.turn=(g.turn+1)%g.players.length;g.drawn=false;g.mc=(g.mc||0)+1};
-async function save(g){const base=g.rev||0;g.rev=base+1;G=g;render();
+async function save(g){if(LOCAL){g.rev=(g.rev||0)+1;G=g;if(!acting){render();cpuPlan()}return}
+const base=g.rev||0;g.rev=base+1;G=g;render();
 try{await runTransaction(ref,cur=>{if(cur&&cur.s){const c=JSON.parse(cur.s);if((c.rev||0)!==base)return}return{s:JSON.stringify(g)}})}catch(e){$("err").textContent="保存に失敗しました"}}
 function startCount(g,pen,msg){g.phase="count";g.cd={id:Date.now()+"-"+Math.random(),pen:!!pen};g.msg=msg}
 function flipCard(g){const c=take(g);if(!c){g.phase="play";g.open=true;g.msg="山札がありません";return}
@@ -132,12 +136,12 @@ function cdWatch(){if(!G||G.phase!="count"||!G.cd){clearInterval(cdTick);cdTick=
 if(G.cd.id===cdId)return;cdId=G.cd.id;const id=cdId,t0=Date.now();clearInterval(cdTick);
 cdTick=setInterval(()=>{const e=document.getElementById("cdnum");if(e)e.textContent=Math.max(1,3-Math.floor((Date.now()-t0)/1000))},100);
 clearTimeout(cdTimer);if(me<0)return;
-cdTimer=setTimeout(()=>{clearInterval(cdTick);cdTick=null;if(G&&G.phase=="count"&&G.cd.id===id){const g=cp();flipCard(g);save(g)}},G.host==uid?3000:6500)}
+cdTimer=setTimeout(()=>{clearInterval(cdTick);cdTick=null;if(G&&G.phase=="count"&&G.cd.id===id){const g=cp();flipCard(g);save(g)}},isH(G)?3000:6500)}
 function act(a,i){if(me<0||!G)return;if(a=="sel"){sel=sel.includes(i)?sel.filter(x=>x!=i):[...sel,i];return render()}
-if(a=="rate"){if(G.host!=uid||(G.phase!="lobby"&&G.phase!="end"))return;const g=cp();g.rate=Math.max(1,Math.min(100000,parseInt(i)||10));return save(g)}
+if(a=="rate"){if(!isH(G)||(G.phase!="lobby"&&G.phase!="end"))return;const g=cp();g.rate=Math.max(1,Math.min(100000,parseInt(i)||10));return save(g)}
 const g=cp(),n=g.players.length,my=g.turn==me;g.notice="";
-if(a=="start"){if(g.host!=uid||(g.phase!="lobby"&&!(g.phase=="end"&&g.revealed))||n<2)return;newRound(g)}
-else if(a=="go"){if(g.host!=uid||g.phase!="ready")return;startCount(g,false,"3・2・1…")}
+if(a=="start"){if(!isH(g)||(g.phase!="lobby"&&!(g.phase=="end"&&g.revealed))||n<2)return;newRound(g)}
+else if(a=="go"){if(!isH(g)||g.phase!="ready")return;startCount(g,false,"3・2・1…")}
 else if(a=="reveal"){if(g.phase!="end"||g.revealed)return;settle(g)}
 else if(g.phase=="play"||g.phase=="count"){const ct=g.phase=="count";
 if(a=="dot"){if(!g.field||!(g.shoten||(!ct&&(g.open||my))))return;const lb=g.shoten?"しょてんこ!":"どてんこ!";g.fown===me?chonbo(g,me,"自分の出した札に対してあがった"):canDot(g.hands[me],g.field)?declare(g,me,lb):chonbo(g,me,"合計が合わないのに宣言した")}
@@ -152,7 +156,7 @@ else if(a=="draw"){if(g.open||!my||g.drawn)return;draw1(g,me);g.drawn=true;g.sho
 else if(a=="pass"){const ps=g.passes||(g.passes=g.players.map(()=>false));
 if(g.open){if(ps[me])return;ps[me]=true;g.msg=nm(g,me)+"はパス"}
 else{if(!my||!g.drawn)return;if(g.hands[me].length>7){chonbo(g,me,"手札が8枚になって出せなかった","バースト");sel=[];return save(g)}ps[me]=true;g.msg=nm(g,me)+"はパス"}
-if(ps.every(Boolean))startCount(g,false,"みんなパス。3・2・1のあと次のカードが出ます");else if(!g.open)adv(g)}
+if(g.open){if(ps.every(Boolean))startCount(g,false,"みんなパス。3・2・1のあと次のカードが出ます")}else adv(g)}
 else return}
 else if(g.phase=="battle"){const b=g.battle;if(a!="bdraw"||b.cur.q!=me)return;const c=take(g);
 if(!c)fail(g);else{g.hands[me].push(c);const h=g.hands[me];g.msg=nm(g,me)+"が"+cs(c)+"を引いた";
@@ -165,22 +169,48 @@ if(G){if(lastEv===undefined)lastEv=G.ev?G.ev.id:0;else if(G.ev&&G.ev.id!==lastEv
 const tk=G.round+":"+(G.mc||0)+":"+G.turn;if(G.phase=="play"&&!G.open&&me>=0&&G.turn==me&&tk!==lastTurnKey){lastTurnKey=tk;if(!fired)fx({k:"turn",t:"あなたの番!"},900)}}$("entry").hidden=!!G;$("game").hidden=!G;if(!G)return;
 if(G.rev!=lastRev){lastRev=G.rev;if(G.phase!="play"&&G.phase!="count")sel=[]}
 sel=sel.filter(i=>i<MH.length);
-const rb=G.host==uid?`<div class="sum">相場(1回の賭けポイントのもと)</div><input type="number" inputmode="numeric" min="1" data-rate="1" value="${G.rate||10}" aria-label="相場">`:`<div class="sum">相場 ${G.rate||10}pt</div>`;const fkey=G.field?cs(G.field)+":"+(G.disc?G.disc.length:0):"";const slam=(fkey!==lastField&&lastField!=="")?" slam":"";lastField=fkey;const lobby=G.phase=="lobby",pl=G.phase=="play",bt=G.phase=="battle",my=G.turn==me,ct=G.phase=="count",rd=G.phase=="ready",b=G.battle,ps=G.passes||[];
-let h=`<div class="cpus">`+G.players.map((p,i)=>`<div class="cpu ${(pl&&!G.open&&G.turn==i)?"turn":""}">${esc(p.name)}${i==me?"(自分)":""}<b>${lobby?"-":(G.hands[i]||[]).length+"枚"}</b>${G.scores[i]}pt${ps[i]?"<br>パス":""}</div>`).join("")+`</div>`;
-if(lobby){h+=`<div class="box"><div class="sum">部屋コード(友だちに伝えてください)</div><div class="code">${esc(G.code)}</div><div class="msg">${G.players.length}人が参加中(2人以上)</div>${rb}`+(G.host==uid?`<button data-a="start" ${G.players.length<2?"disabled":""}>ゲーム開始</button>`:`<div class="sum">ホストの開始を待っています</div>`)+`</div>`}
+const rb=isH(G)?`<div class="sum">相場(1回の賭けポイントのもと)</div><input type="number" inputmode="numeric" min="1" data-rate="1" value="${G.rate||10}" aria-label="相場">`:`<div class="sum">相場 ${G.rate||10}pt</div>`;const fkey=G.field?cs(G.field)+":"+(G.disc?G.disc.length:0):"";const slam=(fkey!==lastField&&lastField!=="")?" slam":"";lastField=fkey;const lobby=G.phase=="lobby",pl=G.phase=="play",bt=G.phase=="battle",my=G.turn==me,ct=G.phase=="count",rd=G.phase=="ready",b=G.battle,ps=G.passes||[];
+let h=`<div class="cpus">`+G.players.map((p,i)=>`<div class="cpu ${(pl&&!G.open&&G.turn==i)?"turn":""}">${esc(p.name)}${i==me?"(自分)":""}<b>${lobby?"-":(G.hands[i]||[]).length+"枚"}</b>${G.scores[i]}pt${(G.open&&ps[i])?"<br>パス":""}</div>`).join("")+`</div>`;
+if(lobby){h+=`<div class="box"><div class="sum">部屋コード(友だちに伝えてください)</div><div class="code">${esc(G.code)}</div><div class="msg">${G.players.length}人が参加中(2人以上)</div>${rb}`+(isH(G)?`<button data-a="start" ${G.players.length<2?"disabled":""}>ゲーム開始</button>`:`<div class="sum">ホストの開始を待っています</div>`)+`</div>`}
 else{h+=`<div class="mid"><div class="pile"><div class="c back"></div>山札 ${G.deck.length}<br>相場 ${G.rate}pt${G.dblShown?" ×"+Math.pow(2,G.dblShown):""}${G.mult>1?" ×"+G.mult:""}<br>×底札(?)</div><div class="pile">${G.field?card(G.field,"big"+slam):`<div class="c big back"></div>`}場</div></div>${ct?`<div class="cd" id="cdnum">3</div>`:""}<div class="msg" aria-live="polite">${esc(G.msg||"")}${G.notice?"<br>"+esc(G.notice):""}</div>`;
-if(rd)h+=`<div class="box"><div class="sum">準備ができたらスタート。3・2・1のあと山札から場にカードが出ます</div>`+(G.host==uid?`<button data-a="go">スタート</button>`:`<div class="sum">ホストがスタートを押すのを待っています</div>`)+`</div>`;
+if(rd)h+=`<div class="box"><div class="sum">準備ができたらスタート。3・2・1のあと山札から場にカードが出ます</div>`+(isH(G)?`<button data-a="go">スタート</button>`:`<div class="sum">ホストがスタートを押すのを待っています</div>`)+`</div>`;
 if(bt){const q=b.cur.q,hh=G.hands[q]||[];const t=b.stage=="chal"?esc(nm(G,q))+"さんが返しに挑戦中(手札の合計を"+tgt(G)+"に)":esc(nm(G,b.decl))+" vs "+esc(nm(G,b.ret))+":"+esc(nm(G,q))+"さんの番(引いた札だけの合計を"+tgt(G)+"に)";
 h+=`<div class="box"><div class="msg">${t}</div><div class="row">${hh.map(c=>card(c,"")).join("")}</div>${q==me?`<div class="row"><button data-a="bdraw">山札を引く</button></div>`:""}</div>`}
 if(G.phase=="end"){const hs=`<div class="sum">${G.hands.map((x,i)=>esc(nm(G,i))+": "+x.map(cs).join(" ")).join("<br>")}</div>`+(G.revealed?`<div class="sum">次のゲームのホスト: ${esc((G.players.find(p=>p.id==G.host)||{}).name||"")}</div>`:"");
 if(!G.revealed)h+=`<div class="box">${hs}<button data-a="reveal">底札を見る</button></div>`;
-else h+=`<div class="box"><div class="sum">底札(下から順)</div><div class="row">${G.bot.map(c=>card(c,"flip")).join("")}</div>${hs}`+(G.host==uid?rb+`<button data-a="start">次のゲーム</button>`:`<div class="sum">ホストが次のゲームを始めます</div>`)+`</div>`}
+else h+=`<div class="box"><div class="sum">底札(下から順)</div><div class="row">${G.bot.map(c=>card(c,"flip")).join("")}</div>${hs}`+(isH(G)?rb+`<button data-a="start">次のゲーム</button>`:`<div class="sum">ホストが次のゲームを始めます</div>`)+`</div>`}
 if(me>=0){const sc=sel.map(i=>MH[i]);
 h+=`<div class="box ${pl&&!G.open&&my?"me turn":"me"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}${sel.length>1?" / 最後に選んだ札が場の一番上":""}</div><div class="hand">${MH.map((c,i)=>card(c,sel.includes(i)?"ok":"",i,sel.indexOf(i)+1)).join("")}</div>
 <div class="row"><button data-a="play" ${sel.length&&pl&&(G.open||my)?"":"disabled"}>出す</button><button class="sub" data-a="draw" ${pl&&!G.open&&my&&!G.drawn?"":"disabled"}>引く</button><button class="sub" data-a="pass" ${pl&&((G.open&&!ps[me])||(!G.open&&my&&G.drawn))?"":"disabled"}>パス</button><button data-a="dot" ${(pl||ct)&&G.field&&(G.shoten||(pl&&(G.open||my)))?"":"disabled"}>${G.shoten?(armed?"もう一度タップ!!":"しょてんこ!"):"どてんこ!"}</button></div></div>`}}
-$("app").innerHTML=h;cdWatch()}
+h+=`<div class="row"><button class="sub" data-a="leave">やめる</button></div>`;$("app").innerHTML=h;cdWatch()}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function leave(){if(unsub){unsub();unsub=null}Object.values(cpuT).forEach(clearTimeout);cpuT={};clearTimeout(cdTimer);clearInterval(cdTick);cdTick=null;cdId=null;LOCAL=false;G=null;me=-1;ref=null;sel=[];lastEv=undefined;lastTurnKey="";lastField="";render()}
+function startLocal(){const n=($("name").value.trim()||"あなた").slice(0,10);try{localStorage.setItem("dn",n)}catch(e){}
+LOCAL=true;lastEv=undefined;lastTurnKey="";lastField="";lastRev=-1;sel=[];cdId=null;
+const g={code:"CPU",host:"me",phase:"lobby",players:[{id:"me",name:n},{id:"cpu1",name:"ハナ"},{id:"cpu2",name:"タロウ"},{id:"cpu3",name:"ミサキ"}],scores:[0,0,0,0],rate:10,msg:"",rev:0};
+newRound(g);me=0;G=g;render()}
+function cpuPick(h,f){const n=Math.min(h.length,8);let best=null,bs=-1;
+for(let m=1;m<1<<n;m++){const idx=[];for(let k=0;k<n;k++)if(m>>k&1)idx.push(k);if(idx.length>3)continue;if(!valid(idx.map(k=>h[k]),f))continue;
+for(let k=idx.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[idx[k],idx[j]]=[idx[j],idx[k]]}
+const sc=idx.length*10+Math.random()*6;if(sc>bs){bs=sc;best=idx}}return best}
+function cpuDecide(q){const g=G,h=g.hands&&g.hands[q]||[],ps=g.passes||[];
+if(g.phase=="battle"){return g.battle.cur&&g.battle.cur.q==q?{a:"bdraw",d:rnd(1200,2200)}:null}
+if(g.phase!="play"||!g.field)return null;
+if(g.shoten&&canDot(h,g.field)&&g.fown!==q)return{a:"dot",d:rnd(1800,3800)};
+if(g.open){if(!g.pen){const p=cpuPick(h,g.field);if(p)return{a:"play",sel:p,d:rnd(1500,3600)}}
+return ps[q]?null:{a:"pass",d:rnd(2500,4500)}}
+if(g.turn!=q)return null;
+if(canDot(h,g.field)&&g.fown!==q)return{a:"dot",d:rnd(1300,2600)};
+const p=cpuPick(h,g.field);if(p)return{a:"play",sel:p,d:rnd(1300,2800)};
+return g.drawn?{a:"pass",d:rnd(1000,2000)}:{a:"draw",d:rnd(1000,2000)}}
+function cpuPlan(){Object.values(cpuT).forEach(clearTimeout);cpuT={};if(!LOCAL||!G)return;const rv=G.rev;
+for(let q=1;q<G.players.length;q++){const d=cpuDecide(q);if(!d)continue;const sp=[1,1.15,.9][q-1]||1;
+cpuT[q]=setTimeout(()=>{if(!LOCAL||!G||G.rev!==rv)return;cpuDo(q,d)},d.d*sp)}}
+function cpuDo(q,d){const m=me,hs=sel,rv=G.rev;acting=true;me=q;sel=d.sel||[];try{act(d.a,d.i)}finally{acting=false;me=m;sel=hs}render();if(G.rev!==rv)cpuPlan()}
+$("cpu").onclick=startLocal;
 $("app").onchange=e=>{const t=e.target;if(t.dataset&&t.dataset.rate)act("rate",t.value)};
 $("app").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+if(b.dataset.a=="leave"){leave();return}
 if(b.dataset.a=="dot"&&G&&G.shoten){if(!armed){armed=true;clearTimeout(armT);armT=setTimeout(()=>{armed=false;render()},2500);render();return}armed=false;clearTimeout(armT)}
 act(b.dataset.a,+b.dataset.i)};
 function watch(code){if(unsub)unsub();ref=dbRef(db,"games/"+code);unsub=onValue(ref,s=>{const v=s.val();G=v?JSON.parse(v.s):null;me=G?G.players.findIndex(p=>p.id==uid):-1;render()},e=>{$("err").textContent="接続エラー"})}
@@ -194,7 +224,9 @@ const g=JSON.parse(s.val().s);if(!g.players.some(p=>p.id==uid)){if(g.phase=="pla
 g.players.push({id:uid,name:n});g.scores.push(0);g.rev++;await set(dbRef(db,"games/"+code),{s:JSON.stringify(g)})}
 watch(code)}catch(e){$("err").textContent="入れませんでした"}};
 (async()=>{try{$("name").value=localStorage.getItem("dn")||""}catch(e){}
-try{db=getDatabase(initializeApp(firebaseConfig));uid=localStorage.getItem("duid");if(!uid){uid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("duid",uid)}}catch(e){uid=uid||Math.random().toString(36).slice(2)}
-if(!db){$("err").textContent="接続できませんでした";$("create").disabled=$("join").disabled=true}
+try{uid=localStorage.getItem("duid");if(!uid){uid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("duid",uid)}}catch(e){}
+if(!uid)uid=Math.random().toString(36).slice(2)+Date.now().toString(36);
+try{await loadFb()}catch(e){db=null}
+if(!db){$("err").textContent="オンラインに接続できません(CPU戦は遊べます)";$("create").disabled=$("join").disabled=true}
 })();
 </script></body></html>
