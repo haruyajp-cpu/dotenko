@@ -11,7 +11,7 @@ html,body{margin:0;min-height:100%;color:#fff;font-family:var(--ff);font-weight:
 body{background:radial-gradient(circle at 88% 6%,transparent 0 110px,#ffffff18 111px 130px,transparent 131px),linear-gradient(115deg,#9d0c14 0 34%,#c8101a 34% 64%,#850a11 64%);background-attachment:fixed}
 main{max-width:520px;margin:0 auto;padding:14px 12px 28px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
 [hidden]{display:none!important}
-h1{display:flex;align-items:center;gap:10px;font-weight:900;font-size:38px;margin:2px 0 0;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:skewX(-8deg);letter-spacing:.03em}
+h1{display:flex;align-items:center;gap:10px;font-weight:900;font-size:32px;margin:2px 0 0;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:skewX(-8deg);letter-spacing:.03em}
 .box{background:linear-gradient(135deg,#3a0a10,#220508);color:#fff;border:3px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
 .box.turn{border-color:var(--yellow);background:linear-gradient(135deg,#5e121a,#2f070c)}
 button{font-family:var(--ff);font-weight:900;font-size:16px;border:0;padding:12px 22px;background:#111;color:#fff;box-shadow:inset 0 0 0 3px var(--yellow);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);cursor:pointer}
@@ -48,6 +48,22 @@ summary{font-weight:900}
 .ord{position:absolute;top:-12px;left:-9px;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#000;font-style:normal;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #000;-webkit-text-stroke:0}
 .cd{font-weight:900;font-size:96px;text-align:center;line-height:1;color:var(--yellow);-webkit-text-stroke:12px #000;paint-order:stroke fill}
 .fx.turn{inset:auto 0 auto 0;top:70px;height:auto;background:none;overflow:visible}.fx.turn::before{display:none}
+body.ingame h1,body.ingame details{display:none}
+body.ingame main{padding:8px 10px 12px;gap:8px;min-height:0}
+body.ingame .cpus{gap:6px;align-items:stretch}
+body.ingame .cpu{flex:1 1 22%;padding:3px 6px;font-size:11px;line-height:1.25}
+body.ingame .cpu b{display:inline;font-size:17px;-webkit-text-stroke:4px #000;margin-right:4px}
+body.ingame .table{height:150px}
+body.ingame .c.big{width:62px;height:90px;font-size:24px}
+body.ingame .pile{font-size:11px}
+body.ingame .msg{min-height:34px;padding:6px 14px;font-size:13px}
+body.ingame .box{padding:8px;gap:6px}
+body.ingame .hand{min-height:112px;padding-top:26px}
+body.ingame button{padding:9px 12px;font-size:14px}
+body.ingame .row{gap:6px}
+body.ingame .stage{margin:0 0 -4px}
+.leave{flex:0 0 auto;align-self:center;padding:6px 10px!important;font-size:12px!important}
+.table .pile{display:flex;flex-direction:column;align-items:center;gap:8px}
 .stage{perspective:760px;margin:2px 0 -6px}
 .table{position:relative;height:200px;max-width:440px;margin:0 auto;border-radius:28px;background:radial-gradient(ellipse at 50% 35%,#c4161f,#6a0a10 75%);border:4px solid #000;box-shadow:inset 0 0 0 5px #ffffff26,0 14px 0 #2a0508,0 24px 26px #000a;transform:rotateX(44deg);transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;gap:30px}
 .table::after{content:"";position:absolute;inset:14px;border:2px dashed #ffffff30;border-radius:18px;pointer-events:none}
@@ -74,7 +90,7 @@ summary{font-weight:900}
 <div class="sum" id="err"></div>
 </div>
 <div id="game" hidden><div id="app" style="display:flex;flex-direction:column;gap:14px"></div></div>
-<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になります(計算式の表示は、次に別のカードが出たときに更新されます)。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。最初のカードに誰かが出してゲームが始まったあとは、全員がパスしても新しいカードは出ず、誰かが出せるまで山札から引き続けます。ジョーカー・1・2に札を出すとちょんぼになるのは、山札から場に出た直後だけです。「CPUと遊ぶ」は、ネットにつなげなくても遊べる1人用です。自分が出した札が場の一番上にあるときにあがるとちょんぼです。1回が終わったら、負けた人が次のホストになります。札は選んだ順に番号が付き、最後に選んだ札が場の一番上に出ます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」(2回タップ)、その後は自分の番でなくても、いつでも「どてんこ!」を宣言できます(早押し)。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。ポイントが動くのは、どてんこの当事者(あがった人と、その札を出した人。返し合戦になったら、その2人)だけで、負けた人が勝った人に賭け分を払います。しょてんこは全員から勝者へ(返し合戦になったときは当事者の2人だけ)、ちょんぼ・バーストは負けた人から全員へ賭け分が動きます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
+<details><summary>ルール</summary><p>2人以上で遊べます(人数の上限なし)。各回は、配札後にホストが「スタート」を押すと、3・2・1のあと山札から場にカードが出ます。出せる人は誰でも出してよく、最初に出した人から時計回りに進みます。場に出たカードがジョーカー・1・2のときは、その間に札を出すとちょんぼです。このとき賭けが2倍になります(計算式の表示は、次に別のカードが出たときに更新されます)。出せる札がなければ「パス」を押し、全員がパスすると3・2・1のあと次のカードが出ます。「しょてんこ」は誤操作防止のため2回タップで宣言します。最初のカードに誰かが出してゲームが始まったあとは、全員がパスしても新しいカードは出ず、誰かが出せるまで山札から引き続けます。ジョーカー・1・2に札を出すとちょんぼになるのは、山札から場に出た直後だけです。「CPUと遊ぶ」は、ネットにつなげなくても遊べる1人用です。自分が出した札が場の一番上にあるときにあがるとちょんぼです。1回が終わったら、負けた人が次のホストになります。札は選んだ順に番号が付き、最後に選んだ札が場の一番上に出ます。最初の手札は2枚。札をタップで選んで「出す」を押します。場と同じ記号か数字の札1枚、または選んだ札の合計が場の数字になる組み合わせを出せます(A=1、J=11、Q=12、K=13)。同じ数字の札はまとめて出せます。このとき1番目に選んだ札(一番下)が、場に出せる札(同じ記号か数字)でないとちょんぼです。例:場が♠3のとき、♠Q→♦Qの順に選べば出せます(♦Qを先に選ぶとちょんぼ)。♦3と♣3の同時出しもできます。ジョーカーは-1・0・1として使えます。出せないときは1枚引き、その札も含めて出せます(出さないなら「パス」)。手札は7枚まで持てて、8枚目を引いて出せずにパスするとバースト(負け)です。あがりは「手札の合計=場の数字」のときだけです。配った直後は誰でも「しょてんこ!」(2回タップ)、その後は自分の番でなくても、いつでも「どてんこ!」を宣言できます(早押し)。あがった人以外で、ジョーカーを除いた手札の合計が15前後以下(ジョーカーで下げても場の数字に届く人)は「返し」に挑戦できます。あがった人の次の順から、山札を1枚ずつ引いて手札の合計を場の数字にできれば返し成功で、相場が2倍になります。返されたら、あがった人は手札を出し切り、引いた札だけの合計を場の数字にできれば返し返し(また2倍)。次は相手が同じように挑戦し、場の数字を作れなくなった方の負けです。ポイントが動くのは、どてんこの当事者(あがった人と、その札を出した人。返し合戦になったら、その2人)だけで、負けた人が勝った人に賭け分を払います。しょてんこは全員から勝者へ(返し合戦になったときは当事者の2人だけ)、ちょんぼ・バーストは負けた人から全員へ賭け分が動きます。山札が尽きて作り直されるたびにも相場は2倍になります。賭けポイントは「ホストが決めた相場×山札の一番下の数字」で、1・2・ジョーカーなら2倍にして次の数字が出るまで下から見ます。底札は1回が終わったあとの「底札を見る」ボタンで公開され、ポイントはそのとき決まります。間違った札を出す、または間違って宣言するとちょんぼ(バーストも同じ)で、全員に賭け分を支払います。手札は相手の画面には出ませんが、仕組み上は共有データに入っているので、仲間内で遊んでください。</p></details>
 </main>
 <div id="fx" class="fx" hidden><div id="fxt"></div></div>
 <script type="module">
@@ -101,7 +117,8 @@ try{navigator.vibrate&&navigator.vibrate(e.k=="lose"?[80,40,80]:e.k=="win"?[60,3
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const fv=f=>f.r==0?[-1,0,1]:[f.r];
 const ok=(cs,f)=>{const j=cs.filter(c=>!c.r).length,s=cs.reduce((a,c)=>a+c.r,0);return fv(f).some(t=>Math.abs(t-s)<=j)};
-const valid=(cs,f)=>{if(!cs.length)return false;if(cs.length==1){const c=cs[0];if(f.r==0||(c.r&&(c.r==f.r||c.s==f.s)))return true}return ok(cs,f)};
+const valid=(cs,f)=>{if(!cs.length)return false;if(cs.length==1){const c=cs[0];if(f.r==0||(c.r&&(c.r==f.r||c.s==f.s)))return true}
+if(cs.length>1&&cs.every(c=>c.r==cs[0].r)&&valid([cs[0]],f))return true;return ok(cs,f)};
 const canDot=(h,f)=>h.length>0&&ok(h,f),nm=(g,i)=>g.players[i].name,cp=()=>JSON.parse(JSON.stringify(G));
 const take=g=>{if(!g.deck.length){g.deck=shuffle(g.disc.splice(0,g.disc.length-1));if(g.deck.length){g.mult=(g.mult||1)*2;g.notice="山札リセット!相場×2";g.ev=ev("reset","山札リセット ×2")}}return g.deck.shift()};
 const draw1=(g,p)=>{const c=take(g);if(c)g.hands[p].push(c)};
@@ -172,15 +189,15 @@ if(ok(h,g.field)){g.msg+="→"+tgt(g)+"に!";success(g)}else if(hopeless(g,h)){g
 else return;
 sel=[];save(g)}
 function card(c,cls,i,o,st){const red=c.s==1||c.s==2;return `<button class="c ${red?"r":""} ${cls}" ${i!=null?`data-a="sel" data-i="${i}"`:""} ${st?`style="${st}"`:""} aria-label="${cs(c)}">${c.r?`${L(c.r)}<span>${S[c.s]}</span>`:"JOKER"}${o?`<em class="ord">${o}</em>`:""}</button>`}
-function render(){const MH=(G&&G.hands&&G.hands[me])||[];let fired=false;
+function render(){document.body.classList.toggle("ingame",!!(G&&G.phase!="lobby"));const MH=(G&&G.hands&&G.hands[me])||[];let fired=false;
 if(G){if(lastEv===undefined)lastEv=G.ev?G.ev.id:0;else if(G.ev&&G.ev.id!==lastEv){lastEv=G.ev.id;fx(G.ev);fired=true}
 const tk=G.round+":"+(G.mc||0)+":"+G.turn;if(G.phase=="play"&&!G.open&&me>=0&&G.turn==me&&tk!==lastTurnKey){lastTurnKey=tk;if(!fired)fx({k:"turn",t:"あなたの番!"},900)}}$("entry").hidden=!!G;$("game").hidden=!G;if(!G)return;
 if(G.rev!=lastRev){lastRev=G.rev;if(G.phase!="play"&&G.phase!="count")sel=[]}
 sel=sel.filter(i=>i<MH.length);
 const rb=isH(G)?`<div class="sum">相場(1回の賭けポイントのもと)</div><input type="number" inputmode="numeric" min="1" data-rate="1" value="${G.rate||10}" aria-label="相場">`:`<div class="sum">相場 ${G.rate||10}pt</div>`;const fkey=G.field?cs(G.field)+":"+(G.disc?G.disc.length:0):"";const slam=(fkey!==lastField&&lastField!=="")?" slam":"";lastField=fkey;const lobby=G.phase=="lobby",pl=G.phase=="play",bt=G.phase=="battle",my=G.turn==me,ct=G.phase=="count",rd=G.phase=="ready",b=G.battle,ps=G.passes||[];
-let h=`<div class="cpus">`+G.players.map((p,i)=>`<div class="cpu ${(pl&&!G.open&&G.turn==i)?"turn":""}">${esc(p.name)}${i==me?"(自分)":""}<b>${lobby?"-":(G.hands[i]||[]).length+"枚"}</b>${G.scores[i]}pt${(G.open&&ps[i])?"<br>パス":""}</div>`).join("")+`</div>`;
+let h=`<div class="cpus">`+G.players.map((p,i)=>`<div class="cpu ${(pl&&!G.open&&G.turn==i)?"turn":""}">${esc(p.name)}${i==me?"(自分)":""}<br><b>${lobby?"-":(G.hands[i]||[]).length+"枚"}</b>${G.scores[i]}pt${(G.open&&ps[i])?" ✓パス":""}</div>`).join("")+`</div>`;
 if(lobby){h+=`<div class="box"><div class="sum">部屋コード(友だちに伝えてください)</div><div class="code">${esc(G.code)}</div><div class="msg">${G.players.length}人が参加中(2人以上)</div>${rb}`+(isH(G)?`<button data-a="start" ${G.players.length<2?"disabled":""}>ゲーム開始</button>`:`<div class="sum">ホストの開始を待っています</div>`)+`</div>`}
-else{h+=`<div class="stage"><div class="table"><div class="pile"><div class="c back"></div>山札 ${G.deck.length}<br>相場 ${G.rate}pt${G.dblShown?" ×"+Math.pow(2,G.dblShown):""}${G.mult>1?" ×"+G.mult:""}<br>×底札(?)</div><div class="pile">${G.field?card(G.field,"big"+slam):`<div class="c big back"></div>`}場</div>${ct?`<div class="cd" id="cdnum">3</div>`:""}</div></div><div class="msg" aria-live="polite">${esc(G.msg||"")}${G.notice?"<br>"+esc(G.notice):""}</div>`;
+else{h+=`<div class="stage"><div class="table"><div class="pile"><div class="c back"></div><span>山札 ${G.deck.length}<br>相場 ${G.rate}pt${G.dblShown?" ×"+Math.pow(2,G.dblShown):""}${G.mult>1?" ×"+G.mult:""}<br>×底札(?)</span></div><div class="pile">${G.field?card(G.field,"big"+slam):`<div class="c big back"></div>`}<span>場</span></div>${ct?`<div class="cd" id="cdnum">3</div>`:""}</div></div><div class="msg" aria-live="polite">${esc(G.msg||"")}${G.notice?"<br>"+esc(G.notice):""}</div>`;
 if(rd)h+=`<div class="box"><div class="sum">準備ができたらスタート。3・2・1のあと山札から場にカードが出ます</div>`+(isH(G)?`<button data-a="go">スタート</button>`:`<div class="sum">ホストがスタートを押すのを待っています</div>`)+`</div>`;
 if(bt){const q=b.cur.q,hh=G.hands[q]||[];const t=b.stage=="chal"?esc(nm(G,q))+"さんが返しに挑戦中(手札の合計を"+tgt(G)+"に)":esc(nm(G,b.decl))+" vs "+esc(nm(G,b.ret))+":"+esc(nm(G,q))+"さんの番(引いた札だけの合計を"+tgt(G)+"に)";
 h+=`<div class="box"><div class="msg">${t}</div><div class="row">${hh.map(c=>card(c,"")).join("")}</div>${q==me?`<div class="row"><button data-a="bdraw">山札を引く</button></div>`:""}</div>`}
@@ -188,19 +205,19 @@ if(G.phase=="end"){const hs=`<div class="sum">${G.hands.map((x,i)=>esc(nm(G,i))+
 if(!G.revealed)h+=`<div class="box">${hs}<button data-a="reveal">底札を見る</button></div>`;
 else h+=`<div class="box"><div class="sum">底札(下から順)</div><div class="row">${G.bot.map(c=>card(c,"flip")).join("")}</div>${hs}`+(isH(G)?rb+`<button data-a="start">次のゲーム</button>`:`<div class="sum">ホストが次のゲームを始めます</div>`)+`</div>`}
 if(me>=0){const sc=sel.map(i=>MH[i]);
-h+=`<div class="box ${pl&&!G.open&&my?"me turn":"me"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}${sel.length>1?" / 最後に選んだ札が場の一番上":""}</div><div class="hand">${MH.map((c,i)=>{const d=i-(MH.length-1)/2;return card(c,sel.includes(i)?"ok":"",i,sel.indexOf(i)+1,`--r:${(d*5).toFixed(1)}deg;--y:${(d*d*2.2).toFixed(1)}px`)}).join("")}</div>
+h+=`<div class="box ${pl&&!G.open&&my?"me turn":"me"}"><div class="sum">選択中の合計 ${sc.length?sc.reduce((a,c)=>a+c.r,0)+(sc.some(c=>!c.r)?"(ジョーカー±1)":""):"-"}${sel.length>1?" / 1番目が下、最後が場の一番上":""}</div><div class="hand">${MH.map((c,i)=>{const d=i-(MH.length-1)/2;return card(c,sel.includes(i)?"ok":"",i,sel.indexOf(i)+1,`--r:${(d*5).toFixed(1)}deg;--y:${(d*d*2.2).toFixed(1)}px`)}).join("")}</div>
 <div class="row"><button data-a="play" ${sel.length&&pl&&(G.open||my)?"":"disabled"}>出す</button><button class="sub" data-a="draw" ${pl&&!G.open&&my&&!G.drawn?"":"disabled"}>引く</button><button class="sub" data-a="pass" ${pl&&((G.open&&!ps[me])||(!G.open&&my&&G.drawn))?"":"disabled"}>パス</button><button data-a="dot" ${(pl||ct)&&G.field?"":"disabled"}>${G.shoten?(armed?"もう一度タップ!!":"しょてんこ!"):"どてんこ!"}</button></div></div>`}}
-h+=`<div class="row"><button class="sub" data-a="leave">やめる</button></div>`;$("app").innerHTML=h;cdWatch()}
+$("app").innerHTML=h;cdWatch()}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function leave(){if(unsub){unsub();unsub=null}Object.values(cpuT).forEach(clearTimeout);cpuT={};clearTimeout(cdTimer);clearInterval(cdTick);cdTick=null;cdId=null;LOCAL=false;G=null;me=-1;ref=null;sel=[];lastEv=undefined;lastTurnKey="";lastField="";render()}
 function startLocal(){const n=($("name").value.trim()||"あなた").slice(0,10);try{localStorage.setItem("dn",n)}catch(e){}
 LOCAL=true;lastEv=undefined;lastTurnKey="";lastField="";lastRev=-1;sel=[];cdId=null;
 const g={code:"CPU",host:"me",phase:"lobby",players:[{id:"me",name:n},{id:"cpu1",name:"ハナ"},{id:"cpu2",name:"タロウ"},{id:"cpu3",name:"ミサキ"}],scores:[0,0,0,0],rate:10,msg:"",rev:0};
 newRound(g);me=0;G=g;render()}
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
 function cpuPick(h,f){const n=Math.min(h.length,8);let best=null,bs=-1;
-for(let m=1;m<1<<n;m++){const idx=[];for(let k=0;k<n;k++)if(m>>k&1)idx.push(k);if(idx.length>3)continue;if(!valid(idx.map(k=>h[k]),f))continue;
-for(let k=idx.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[idx[k],idx[j]]=[idx[j],idx[k]]}
-const sc=idx.length*10+Math.random()*6;if(sc>bs){bs=sc;best=idx}}return best}
+for(let m=1;m<1<<n;m++){const idx=[];for(let k=0;k<n;k++)if(m>>k&1)idx.push(k);if(idx.length>3)continue;
+for(const p of perms(idx)){if(!valid(p.map(k=>h[k]),f))continue;const sc=p.length*10+Math.random()*6;if(sc>bs){bs=sc;best=p}}}return best}
 function cpuDecide(q){const g=G,h=g.hands&&g.hands[q]||[],ps=g.passes||[];
 if(g.phase=="battle"){return g.battle.cur&&g.battle.cur.q==q?{a:"bdraw",d:rnd(1200,2200)}:null}
 if((g.phase!="play"&&g.phase!="count")||!g.field)return null;
